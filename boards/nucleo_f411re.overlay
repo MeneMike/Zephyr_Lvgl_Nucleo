@@ -1,0 +1,69 @@
+#include <zephyr/dt-bindings/display/panel.h>
+
+/ {
+    chosen {
+        zephyr,display = &ili9488_lcd;
+    };
+
+    aliases {
+        /delete-property/ led0;
+    };
+
+    lvgl_pointer {
+        compatible = "zephyr,lvgl-pointer-input";
+        input = <&xpt2046_touch>;
+        invert-x;
+        
+    };
+
+    mipi_dbi {
+        compatible = "zephyr,mipi-dbi-spi";
+        spi-dev = <&spi1>;
+        dc-gpios = <&gpioa 9 GPIO_ACTIVE_HIGH>;   /* D8 -> TFT_DC */
+        reset-gpios = <&gpioc 7 GPIO_ACTIVE_LOW>; /* D9 -> TFT_RST */
+        write-only;
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        ili9488_lcd: ili9488@0 {
+            compatible = "ilitek,ili9488";
+            status = "okay";
+            reg = <0>;
+            mipi-max-frequency = <16000000>;
+            mipi-mode = "MIPI_DBI_MODE_SPI_4WIRE";
+            width = <320>;
+            height = <480>;
+            rotation = <0>;
+            pixel-format = <PANEL_PIXEL_FORMAT_RGB_888>;
+            red-blue-swap;
+        };
+    };
+};
+
+&green_led_2 {
+    status = "disabled";
+};
+
+&spi1 {
+    status = "okay";
+    pinctrl-0 = <&spi1_sck_pa5 &spi1_miso_pa6 &spi1_mosi_pa7>;
+    pinctrl-names = "default";
+    cs-gpios = <&gpiob 6 GPIO_ACTIVE_LOW>,
+               <&gpioa 8 GPIO_ACTIVE_LOW>;
+
+    xpt2046_touch: xpt2046@1 {
+        compatible = "xptek,xpt2046";
+        status = "okay";
+        reg = <1>;
+        spi-max-frequency = <1000000>;
+        int-gpios = <&gpiob 10 GPIO_ACTIVE_LOW>;
+        touchscreen-size-x = <320>;
+        touchscreen-size-y = <480>;
+        min-x = <200>;
+        max-x = <3900>;
+        min-y = <200>;
+        max-y = <3900>;
+    };
+};
+
+
