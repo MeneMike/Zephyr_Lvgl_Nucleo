@@ -1,9 +1,9 @@
 
 // LVGL version: 9.6
-// Project name: Electrolux
+// Project name: Electro
 
-#ifndef _ELECTROLUX_UI_H
-#define _ELECTROLUX_UI_H
+#ifndef _ELECTRO_UI_H
+#define _ELECTRO_UI_H
 
 #ifdef __cplusplus
 extern "C" {
