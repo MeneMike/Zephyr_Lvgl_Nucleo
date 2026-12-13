@@ -1,8 +1,6 @@
 /*******************************************************************************
  * Size: 100 px
  * Bpp: 4
- * Opts: --bpp 4 --size 100 --font C:/Users/Capitano/SquareLine/assets/7segment.ttf -o C:/Users/Capitano/SquareLine/assets\ui_font_7seg100.c --format lvgl -r 0x20-0x7f --no-compress --no-prefilter
- ******************************************************************************/
 
 #include "../ui.h"
 
