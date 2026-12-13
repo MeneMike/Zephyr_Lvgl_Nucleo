@@ -1,6 +1,6 @@
 
 // LVGL version: 9.6
-// Project name: Electrolux
+// Project name: Electro
 
 #include "ui_helpers.h"
 
